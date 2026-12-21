@@ -1,0 +1,6 @@
+.work/
+node_modules/
+*.rda
+submission/video.mp4
+submission/raw/
+__pycache__/
