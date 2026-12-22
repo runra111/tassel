@@ -73,7 +73,7 @@ function legend() {
   fill($('legend'), GROUP_NAME.map((n, i) => any(i) && h('button', {
     type: 'button', 'aria-pressed': String(!!(stage.mask >> i & 1)), style: { '--c': GROUP[i] },
     onclick: e => { stage.mask ^= 1 << i; e.currentTarget.setAttribute('aria-pressed', String(!!(stage.mask >> i & 1))); stage.draw(); },
-  }, h('i'), n, h('em', {}, all.map(s => pct(s[i])).join(' / ')))), h('p.hint', {}, 'Drag to turn'));
+  }, h('i'), n, h('em', {}, all.map(s => pct(s[i])).join(' / ')))), h('p.hint', {}, `${(stage.gl ? sets[0].n : Math.ceil(sets[0].n / 2)).toLocaleString('en-US')} of the 10,000 futures drawn. Drag to turn`));
 }
 function pickRank(q, k = 0) { const s = stage.sets[k], r = Math.round(q * (s.n - 1)); stage.select({ k, i: s.order[r] }); }
 function showStory(p) {
@@ -83,8 +83,9 @@ function showStory(p) {
     fill(box, h('label', { for: 'dial', id: 'diallab' }), h('input', { id: 'dial', type: 'range', min: 0, max: 1000, value: 500, oninput: e => pickRank(e.target.value / 1000, stage.pick?.k ?? 0) }),
       h('div.ends', { 'aria-hidden': 'true' }, h('span', {}, 'cheapest'), h('span', {}, 'dearest')), h('div', { id: 'told', 'aria-live': 'polite' }));
   }
-  $('diallab').textContent = p ? `One future out of 10,000, by cost at ${brief(state.offers[p.k].name)}` : 'Read one future: point at a thread or slide';
-  if (!p) return fill($('told'));
+  $('diallab').textContent = p ? `One future, by cost at ${brief(state.offers[p.k].name)}` : 'Read one future: point at a thread or slide';
+  $('say').classList.toggle('telling', !!p);
+  if (!p) { $('dial').value = 500; return fill($('told')); }
   $('dial').value = Math.round(1000 * stage.sets[p.k].rank[p.i] / (stage.sets[p.k].n - 1));
   fill($('told'), state.offers.map((o, k) => {
     const s = stage.sets[k], ev = story(s, p.i, o, cur()), d = s.cost[p.i] - s.quoted;
@@ -158,7 +159,7 @@ function attempt(r) {
   change(r.who, r.key, kept); form();
   const label = `${leverName(r)}${who(r) ? `, ${who(r)}` : ''}: ${leverValue(r, kept, unit(r))} instead of ${leverValue(r, r.base, unit(r))}.`;
   notice(label, h('button', { type: 'button', onclick: () => { state = before; notice(''); document.querySelector(`#crit [value=${state.criterion}]`).checked = true; showExample(); form(); run(); } }, 'Put it back'), h('button', { type: 'button', onclick: () => notice('') }, 'Keep it'));
-  $('hero').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+  scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
 }
 function switches() {
   const s = decide.switches, box = $('switches'), say = $('switchsay');

@@ -161,7 +161,7 @@ export class Stage {
   drawFlat() {
     const c = this.flat; c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, this.w, this.h);
     this.sets.forEach((s, k) => {
-      c.globalAlpha = this.pick ? .08 : .2; c.lineWidth = .8;
+      c.globalAlpha = this.pick ? .12 : .42; c.lineWidth = .9;
       for (const g of [0, 2, 3, 1]) { c.strokeStyle = GROUP[g]; c.beginPath();
         for (let i = 0; i < s.n; i += 2) if (this.mask >> s.cls[i] & 1) for (const [a, b, q] of this.parts(k, i)) if (q === g && a < this.grow) this.trace(c, k, i, Math.min(this.grow, b), a);
         c.stroke(); }
