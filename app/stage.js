@@ -5,7 +5,7 @@
 import { MAX_TERMS } from '../engine/random.js';
 
 const NODES = MAX_TERMS + 1, SUB = 7, SEGS = MAX_TERMS * SUB;
-export const GROUP = ['#0a8a74', '#a80d3a', '#b87a00', '#4a48b5'];
+export const GROUP = ['#0a8a74', '#a80d3a', '#ac7100', '#4a48b5'];
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
 const VS = `#version 300 es

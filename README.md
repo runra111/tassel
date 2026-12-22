@@ -99,6 +99,8 @@ Add `?nogl` to see the 2D drawing used when WebGL is missing.
 | Interface, WebGL drawing, worker, form, wording | `app/` |
 | Examples, each number with its source or marked as an assumption | `data/examples.js` |
 | Fitting the grade model | `calibration/` |
+| Stability over seeds | `evaluation/` |
+| Video recorder and screenshots, both driving the running app | `tools/` |
 | Model in full | `docs/MODEL.md` |
 | Sources, licences, dates | `docs/SOURCES.md` |
 
