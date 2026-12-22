@@ -73,7 +73,7 @@ function legend() {
   fill($('legend'), GROUP_NAME.map((n, i) => any(i) && h('button', {
     type: 'button', 'aria-pressed': String(!!(stage.mask >> i & 1)), style: { '--c': GROUP[i] },
     onclick: e => { stage.mask ^= 1 << i; e.currentTarget.setAttribute('aria-pressed', String(!!(stage.mask >> i & 1))); stage.draw(); },
-  }, h('i'), n, h('em', {}, all.map(s => pct(s[i])).join(' / ')))), h('p.hint', {}, `${(stage.gl ? sets[0].n : Math.ceil(sets[0].n / 2)).toLocaleString('en-US')} of the 10,000 futures drawn. Drag to turn`));
+  }, h('i'), n, h('em', {}, all.map(s => pct(s[i])).join(' / ')))), h('p.hint', {}, `${(stage.gl ? stage.sets[0].n : Math.ceil(stage.sets[0].n / 2)).toLocaleString('en-US')} of the 10,000 futures drawn. Drag to turn`));
 }
 function pickRank(q, k = 0) { const s = stage.sets[k], r = Math.round(q * (s.n - 1)); stage.select({ k, i: s.order[r] }); }
 function showStory(p) {
