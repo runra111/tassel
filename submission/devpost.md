@@ -6,6 +6,8 @@
 
 **Division:** College/University
 
+**Links:** live page https://runra111.github.io/tassel/, repository https://github.com/runra111/tassel
+
 **Theme:** Tech for Student and Community Life
 
 **Also entered for:** GradBuddy "Best Overall Project" (helps students make informed decisions about paying for education)

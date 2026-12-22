@@ -12,6 +12,8 @@ It then answers two questions a price list cannot:
 2. **What to ask first?** Which question to the university is worth the most
    before you decide, because its answer could change the decision.
 
+**Live page:** https://runra111.github.io/tassel/
+
 ![Tassel comparing two offers](submission/shots/1-futures.png)
 
 For: students who hold two or three offers and have to pick one.
