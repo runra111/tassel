@@ -1,20 +1,6 @@
 // Worked examples. Every number carries where it came from: a key of SOURCES,
 // or 'you' for a value that is an assumption the student should replace.
 export const SOURCES = {
-  kimepFees: { title: 'KIMEP University, undergraduate tuition and fees 2026-27', url: 'https://www.kimep.kz/prospective-students/files/2026/05/tuition_fees_ugrad_eng.pdf' },
-  kimepGrant: { title: 'KIMEP University, scholarships for newly admitted students 2026', url: 'https://www.kimep.kz/prospective-students/en/financial-aid/scholarships-for-newly-admitted-students/' },
-  kstu: { title: 'Karaganda Technical University, price list for 2026 admission', url: 'https://www.kstu.kz/wp-content/uploads/2026/06/Prejskurant-stoimosti-obucheniya-na-2026-2027-uch.god-angl.pdf' },
-  bnsAlmaty: { title: 'Subsistence minimum Q3 2026, Bureau of National Statistics (via NUR.KZ)', url: 'https://www.nur.kz/nurfin/economy/2437288-kakoy-prozhitochnyy-minimum-zafiksirovali-v-kazahstane/' },
-  dormKz: { title: 'University dormitory prices 2026-27 by region (BES.media)', url: 'https://bes.media/news/defitsit-5176-mest-kak-v-kazahstane-reshayut-problemu-studencheskih-obschezhitiy/' },
-  feeGrowthKz: { title: 'University fees up 10.8% in a year, Q1 2026, National Statistics (via Digital Business)', url: 'https://digitalbusiness.kz/2026-04-30/visshee-obrazovanie-v-kazahstane-opyat-podorozhalo-i-vot-gde-silnee/' },
-  wage: { title: 'Minimum wage 2026, Kazakhstan: 85,000 KZT (via Tengrinews)', url: 'https://tengrinews.kz/kazakhstan_news/utverjden-novyiy-mrp-na-2026-god-v-kazahstane-586608/' },
-  loanKz: { title: 'Student loans with deferred principal, from 20% a year (NUR.KZ, 2021, may be out of date)', url: 'https://www.nur.kz/nurfin/banks/1942537-kak-vzyat-kredit-s-otsrochkoy-pogasheniya-osnovnogo-dolga-na-oplatu-obucheniya-v-kazahstanskom-vuze/' },
-  wbCpi: { title: 'World Bank, consumer price inflation, latest ten years (CC BY 4.0)', url: 'https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG' },
-  wbFx: { title: 'World Bank, official exchange rates 2015-2025 (CC BY 4.0)', url: 'https://data.worldbank.org/indicator/PA.NUS.FCRF' },
-  nbk: { title: 'National Bank of Kazakhstan, official rate on 21 Dec 2026', url: 'https://nationalbank.kz/en/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut' },
-  erfurt: { title: 'University of Erfurt, fees and semester contribution', url: 'https://www.uni-erfurt.de/to/55YSCeQaOX93OMb' },
-  sperrkonto: { title: 'German Federal Foreign Office, blocked account amount for students', url: 'https://www.auswaertiges-amt.de/en/sperrkonto/388600' },
-  minijob: { title: 'Deutsche Rentenversicherung, mini-job limit 2026: 603 EUR a month', url: 'https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260223-minijob-midijob-verdienstgrenzen-steigen' },
   uaCost: { title: 'University of Alabama, cost of attendance 2026-27, out of state', url: 'https://afford.ua.edu/cost/' },
   uaAward: { title: 'University of Alabama, out-of-state automatic merit scholarships', url: 'https://afford.ua.edu/scholarships/out-of-state-freshman/' },
   uaPolicy: { title: 'University of Alabama, scholarship policies', url: 'https://afford.ua.edu/scholarships/policies/' },
@@ -24,59 +10,47 @@ export const SOURCES = {
   nces: { title: 'NCES Digest 2024, table 326.10, public 4-year, 2016 entry', url: 'https://nces.ed.gov/programs/digest/d24/tables/dt24_326.10.asp' },
   fsaRate: { title: 'Federal Student Aid, Direct Loan rates 2026-27: 6.52%', url: 'https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-06-04/interest-rates-federal-direct-loans-first-disbursed-between-july-1-2026-and-june-30-2027' },
   fsaLimit: { title: 'Federal Student Aid Handbook, annual loan limits (dependent: 27,000 USD over four years, 6,750 a year on average)', url: 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2025-2026/vol8/ch4-annual-and-aggregate-loan-limits' },
+  ecb: { title: 'European Central Bank, reference rate on 21 Dec 2026', url: 'https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A' },
+  wbCpi: { title: 'World Bank, consumer price inflation, latest ten years (CC BY 4.0)', url: 'https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG' },
+  wbFx: { title: 'World Bank, official exchange rates 2015-2025 (CC BY 4.0)', url: 'https://data.worldbank.org/indicator/PA.NUS.FCRF' },
+  uvaFee: { title: 'University of Amsterdam, statutory tuition fee 2026-27', url: 'https://www.uva.nl/en/education/fees-and-funding/tuition-fees/tuition-fees.html' },
+  uvaLiving: { title: 'University of Amsterdam, living expenses (middle of each range)', url: 'https://www.uva.nl/en/education/practical-information/living-in-amsterdam/living-expenses/living-expenses-uva.html' },
+  uvaRent: { title: 'University of Amsterdam, student housing 400 to 1,000 EUR a month', url: 'https://www.uva.nl/en/education/practical-information/housing/costs' },
+  auc: { title: 'Amsterdam University College, fees and costs 2026-27', url: 'https://www.auc.nl/admissions-aid/fees-costs' },
+  duo: { title: 'DUO, student finance amounts for higher education 2026', url: 'https://www.duo.nl/zakelijk/images/handout-bedragen-studiefinanciering-ho.pdf' },
+  duoTerm: { title: 'DUO, interest and repayment rules (35 years)', url: 'https://duo.nl/particulier/interest/interest-for-students.jsp' },
+  duoTrend: { title: 'DUO, Trendrapport hoger onderwijs 2025, figure 1.4.5, 2018 entry (read off the chart)', url: 'https://duo.nl/open_onderwijsdata/images/trendrapport-ho-2025.pdf' },
+  rugFee: { title: 'University of Groningen, bachelor tuition 2026-27 and 2027-28, non-EU', url: 'https://www.rug.nl/education/application-enrolment-tuition-fees/tuition-fee/bachelor?lang=en' },
+  rugLiving: { title: 'University of Groningen, living expenses (middle of the range)', url: 'https://www.rug.nl/education/master/international-students/financial-matters/living-expenses' },
   midfield: { title: 'MIDFIELD sample, 97,555 student records (CC0), fitted in this project', url: 'https://midfieldr.github.io/midfielddata/' },
 };
 
 const NO_FACTS = { fixedPrice: 0, regain: .5, warning: .5, extraCovered: 0, dorm: 1, direct: 1 };
 
 export const BLANK_OFFER = {
-  name: 'New offer', currency: 'KZT', fx: 1, fxDrift: 0, fxVol: 0, priceMean: .03, priceSd: .02,
-  years: 4, tuition: 1000000, growthMean: .08, growthSd: .04,
+  name: 'New offer', currency: 'USD', fx: 1, fxDrift: 0, fxVol: 0, priceMean: .03, priceSd: .02,
+  years: 4, tuition: 10000, growthMean: .03, growthSd: .02,
   grantType: 'none', grantValue: 0, stipend: 0, gpaMin: 0, check: 'term',
-  living: 100000, months: 10, dormExtra: 0, other: 0,
+  living: 1200, months: 10, dormExtra: 0, other: 0,
   extraProb: .1, workMonth: 0, workProb: .5,
-  loanRate: .2, loanLimit: 0, loanAccrues: true, loanYears: 10,
+  loanRate: .06, loanLimit: 0, loanAccrues: true, loanYears: 10,
   facts: { ...NO_FACTS, fixedPrice: .5 }, src: {},
 };
 
+// Extra offers a visitor can add to an example.
 export const SHELF = {
-  kz: [
-      {
-        ...BLANK_OFFER, name: 'Karaganda Technical, IT', years: 4, tuition: 790000, growthMean: 0, growthSd: 0,
-        living: 92791, months: 10, dormExtra: 60000, extraProb: .1, workMonth: 85000, workProb: .5,
-        loanRate: .2, loanLimit: 1500000, loanYears: 10,
-        facts: { fixedPrice: 1, regain: 0, warning: 0, extraCovered: 0, dorm: .5, direct: 1 },
-        src: { tuition: 'kstu', growthMean: 'kstu', living: ['dormKz', 'bnsAlmaty'], workMonth: 'wage', loanRate: 'loanKz', 'facts.fixedPrice': 'kstu' },
-      },
+  us: [
+    {
+      ...BLANK_OFFER, name: 'Groningen, paid in euros', currency: 'EUR', fx: 1.0707, fxDrift: .002, fxVol: .05, priceMean: .03, priceSd: .027,
+      years: 3, tuition: 14000, growthMean: .029, growthSd: .02, living: 1423, months: 12, other: 1200, extraProb: .5, workMonth: 0,
+      facts: { fixedPrice: 0, regain: 0, warning: 0, extraCovered: 0, dorm: 1, direct: .5 },
+      src: { tuition: 'rugFee', growthMean: 'rugFee', living: 'rugLiving', fx: 'ecb', fxDrift: 'wbFx', fxVol: 'wbFx', priceMean: 'wbCpi', priceSd: 'wbCpi', extraProb: 'duoTrend' },
+    },
   ],
-  us: [],
+  nl: [],
 };
 
 export const EXAMPLES = {
-  kz: {
-    title: 'Kazakhstan', place: 'Almaty school leaver, amounts in tenge', criterion: 'mean',
-    student: {
-      currency: 'KZT', gpa: 3.7, gpaMax: 4, sure: 'none', swing: 1, savings: 4000000, family: 3600000, familyIndexed: true,
-      inflMean: .098, inflSd: .037, src: { inflMean: 'wbCpi', inflSd: 'wbCpi', sure: 'midfield' },
-    },
-    offers: [
-      {
-        ...BLANK_OFFER, name: 'KIMEP, half scholarship', years: 4, tuition: 5957895, growthMean: .108, growthSd: .05,
-        grantType: 'percent', grantValue: 50, gpaMin: 3.5, check: 'term',
-        living: 188978, months: 10, dormExtra: 60000, other: 24820, extraProb: .1, workMonth: 85000, workProb: .5,
-        loanRate: .2, loanLimit: 1500000, loanYears: 10,
-        facts: { fixedPrice: 0, regain: .5, warning: .5, extraCovered: 0, dorm: .5, direct: 1 },
-        src: { tuition: 'kimepFees', grantValue: 'kimepGrant', gpaMin: 'kimepGrant', check: 'kimepGrant', growthMean: 'feeGrowthKz', living: ['kimepFees', 'bnsAlmaty'], other: 'kimepFees', workMonth: 'wage', loanRate: 'loanKz', 'facts.fixedPrice': 'kimepFees', 'facts.extraCovered': 'kimepGrant' },
-      },
-      {
-        ...BLANK_OFFER, name: 'Erfurt, Germany', currency: 'EUR', fx: 496.17, fxDrift: .087, fxVol: .134, priceMean: .026, priceSd: .022,
-        years: 3, tuition: 0, growthMean: 0, growthSd: 0, living: 992, months: 12, other: 680, extraProb: .2, workMonth: 603, workProb: .5,
-        loanRate: .2, loanLimit: 1500000, loanYears: 10, dormExtra: 0,
-        facts: { fixedPrice: 1, regain: 0, warning: 0, extraCovered: 0, dorm: 1, direct: .5 },
-        src: { tuition: 'erfurt', other: 'erfurt', living: 'sperrkonto', fx: 'nbk', fxDrift: 'wbFx', fxVol: 'wbFx', priceMean: 'wbCpi', workMonth: 'minijob', loanRate: 'loanKz' },
-      },
-    ],
-  },
   us: {
     title: 'United States', place: 'Illinois resident, amounts in dollars', criterion: 'mean',
     student: {
@@ -97,6 +71,29 @@ export const EXAMPLES = {
         loanRate: .0652, loanLimit: 6750, loanAccrues: true, loanYears: 10,
         facts: { fixedPrice: 1, regain: 0, warning: 0, extraCovered: 0, dorm: 1, direct: 1 },
         src: { tuition: 'uiuc', living: 'uiuc', other: 'uiuc', growthMean: 'uiucFixed', extraProb: 'nces', loanRate: 'fsaRate', loanLimit: 'fsaLimit', 'facts.fixedPrice': 'uiucFixed' },
+      },
+    ],
+  },
+  nl: {
+    title: 'Netherlands', place: 'Dutch or EU student, amounts in euros', criterion: 'mean',
+    student: {
+      currency: 'EUR', gpa: 7, gpaMax: 10, sure: 'none', swing: 1, savings: 4000, family: 6000, familyIndexed: true,
+      inflMean: .03, inflSd: .027, src: { inflMean: 'wbCpi', inflSd: 'wbCpi', sure: 'midfield' },
+    },
+    offers: [
+      {
+        ...BLANK_OFFER, name: 'University of Amsterdam', currency: 'EUR', years: 3, tuition: 2694, growthMean: .036, growthSd: .02,
+        grantType: 'amount', grantValue: 0, stipend: 324.52, living: 1292, months: 12, dormExtra: 225, other: 0, extraProb: .5,
+        workMonth: 450, workProb: .7, loanRate: .0233, loanLimit: 6476, loanAccrues: true, loanYears: 35,
+        facts: { fixedPrice: 0, regain: 0, warning: 0, extraCovered: .75, dorm: .5, direct: 1 },
+        src: { tuition: 'uvaFee', growthMean: 'uvaFee', stipend: 'duo', living: ['uvaLiving', 'uvaRent'], dormExtra: ['uvaLiving', 'uvaRent'], extraProb: 'duoTrend', loanLimit: 'duo', loanRate: 'duo', loanYears: 'duoTerm' },
+      },
+      {
+        ...BLANK_OFFER, name: 'Amsterdam University College', currency: 'EUR', years: 3, tuition: 5580, growthMean: .033, growthSd: .02,
+        grantType: 'amount', grantValue: 0, stipend: 324.52, living: 1092, months: 12, dormExtra: 0, other: 225, extraProb: .5,
+        workMonth: 450, workProb: .7, loanRate: .0233, loanLimit: 6476, loanAccrues: true, loanYears: 35,
+        facts: { fixedPrice: 0, regain: 0, warning: 0, extraCovered: .75, dorm: 1, direct: 1 },
+        src: { tuition: 'auc', growthMean: 'auc', stipend: 'duo', living: 'auc', other: 'auc', extraProb: 'duoTrend', loanLimit: 'duo', loanRate: 'duo', loanYears: 'duoTerm', 'facts.dorm': 'auc' },
       },
     ],
   },

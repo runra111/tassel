@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tassel: every way a study offer can end</title>
+<meta name="description" content="Describe two or three study offers and see 10,000 possible futures for each: what the degree may really cost, when the money may run out, which assumption changes the choice, and what to ask the university first.">
+<meta name="theme-color" content="#f1dde1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="app/icon.svg">
+<link rel="preload" href="fonts/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<a class="skip" href="#offers">Skip to the offers</a>
+<header id="bar">
+  <a id="logo" href="#top"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 0v6M6.5 6.500h7v5h-7zM8 12v13M10 12v15M12 12v13M6.8 12 4 26M13.2 12 16 26"/></svg>Tassel</a>
+  <nav aria-label="Sections"><a href="#switch">What flips the choice</a><a href="#ask">What to ask first</a><a href="#offers">Edit offers</a><a href="#sheet">One page</a><a href="#method">Method</a></nav>
+  <div id="ex"><label for="example">Example</label><select id="example"><option value="us">United States</option><option value="nl">Netherlands</option><option value="blank">Start blank</option><option value="own" hidden>Your offers</option></select><button id="share" type="button">Share</button></div>
+</header>
+<main id="top">
+  <p id="notice" role="status" hidden></p>
+  <section id="hero" aria-label="Your offers as simulated futures">
+    <div id="say">
+      <h1 id="head">Working out 10,000 futures</h1>
+      <p id="sub"></p>
+      <fieldset id="crit"><legend>Which matters most to you?</legend>
+        <label><input type="radio" name="crit" value="mean"><span>Lowest average cost</span></label>
+        <label><input type="radio" name="crit" value="tail"><span>Mildest bad case</span></label>
+        <label><input type="radio" name="crit" value="short"><span>Not running out of money</span></label>
+      </fieldset>
+      <div id="story"></div>
+    </div>
+    <div id="stagewrap">
+      <div id="stage">
+        <div id="grid" aria-hidden="true"></div>
+        <canvas id="gl" aria-hidden="true"></canvas><canvas id="over" aria-hidden="true"></canvas>
+        <div id="labels"></div>
+      </div>
+      <div id="legend" role="group" aria-label="Show or hide groups of futures"></div>
+    </div>
+  </section>
+  <section id="numbers" aria-label="Offers compared in numbers"></section>
+  <section id="switch" class="part"><div class="intro"><h2>What flips the choice</h2><p id="switchsay"></p></div><div id="switches"></div></section>
+  <section id="ask" class="part"><div class="intro"><h2>What to ask first</h2><p id="asksay"></p></div><div id="questions"></div></section>
+  <section id="offers" class="part"><div class="intro"><h2>Edit the offers</h2><p>Change a number and the threads move. Under each value is where it came from. “Assumption” means nobody has checked it: put in your own.</p></div><div id="form"></div></section>
+  <section id="sheet" class="part"><div class="intro"><h2>One page to take with you</h2><p>Print it or save it as a PDF. Fill in the answers when the university replies.</p><button type="button" class="solid" id="print">Print the page</button></div><article id="page"></article></section>
+  <section id="method" class="part"></section>
+</main>
+<footer><p>Tassel shows what follows from the numbers you enter. It is not financial advice, and it does not recommend a loan, a product or a university.</p><p>Everything is computed in this browser. Nothing you type is sent anywhere. <button type="button" id="forget" class="text">Erase what I entered</button></p></footer>
+<dialog id="sharebox" aria-labelledby="sharehead"><h2 id="sharehead">Share these offers</h2><p>The offers and their names travel inside the link itself. There is no account and no server.</p>
+  <label class="check"><input type="checkbox" id="mine"><span>Also include my savings, family support and grades</span></label>
+  <input id="link" readonly aria-label="Link to share"><div class="row"><button type="button" class="solid" id="copy">Copy link</button><button type="button" id="closeshare">Close</button></div></dialog>
+<noscript><p style="padding:24px">Tassel runs its simulation in your browser and needs JavaScript.</p></noscript>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>

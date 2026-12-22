@@ -27,8 +27,11 @@ export function levers(student, offers) {
 
 export function sensitivity(student, offers, table, criterion, opts = {}) {
   const n = opts.n || 4000, real = opts.real, C = CRITERIA[criterion], grid = opts.grid || 9;
-  const score = (s, o, i) => C(simulate(s, o, i, table, { n, real }));
-  const base = offers.map((o, i) => score(student, o, i)), lead = argmin(base);
+  const raw = (s, o, i, m = n) => C(simulate(s, o, i, table, { n: m, real }));
+  // What-if runs use fewer futures. Each is shifted by the difference between the
+  // full run and the short run of the unchanged offer, so both agree at the base.
+  const base = offers.map((o, i) => raw(student, o, i, table.n)), shift = offers.map((o, i) => base[i] - raw(student, o, i));
+  const score = (s, o, i) => raw(s, o, i) + shift[i], lead = argmin(base);
   const all = L => v => {
     const S = L.who < 0 ? offers.map((o, i) => score(put(student, L.key, v), o, i)) : base.map((b, i) => i === L.who ? score(student, put(offers[i], L.key, v), i) : b);
     return { S, lead: argmin(S) };
