@@ -54,7 +54,7 @@ export const EXAMPLES = {
   us: {
     title: 'United States', place: 'Illinois resident, amounts in dollars', criterion: 'mean',
     student: {
-      currency: 'USD', gpa: 3.4, gpaMax: 4, sure: 'none', swing: 1, savings: 20000, family: 25000, familyIndexed: true,
+      currency: 'USD', gpa: 3.5, gpaMax: 4, sure: 'none', swing: 1, savings: 20000, family: 25000, familyIndexed: true,
       inflMean: .029, inflSd: .023, src: { inflMean: 'wbCpi', inflSd: 'wbCpi', sure: 'midfield' },
     },
     offers: [
@@ -82,14 +82,14 @@ export const EXAMPLES = {
     },
     offers: [
       {
-        ...BLANK_OFFER, name: 'University of Amsterdam', currency: 'EUR', years: 3, tuition: 2694, growthMean: .036, growthSd: .02,
+        ...BLANK_OFFER, name: 'UvA, University of Amsterdam', currency: 'EUR', years: 3, tuition: 2694, growthMean: .036, growthSd: .02,
         grantType: 'amount', grantValue: 0, stipend: 324.52, living: 1292, months: 12, dormExtra: 225, other: 0, extraProb: .5,
         workMonth: 450, workProb: .7, loanRate: .0233, loanLimit: 6476, loanAccrues: true, loanYears: 35,
         facts: { fixedPrice: 0, regain: 0, warning: 0, extraCovered: .75, dorm: .5, direct: 1 },
         src: { tuition: 'uvaFee', growthMean: 'uvaFee', stipend: 'duo', living: ['uvaLiving', 'uvaRent'], dormExtra: ['uvaLiving', 'uvaRent'], extraProb: 'duoTrend', loanLimit: 'duo', loanRate: 'duo', loanYears: 'duoTerm' },
       },
       {
-        ...BLANK_OFFER, name: 'Amsterdam University College', currency: 'EUR', years: 3, tuition: 5580, growthMean: .033, growthSd: .02,
+        ...BLANK_OFFER, name: 'AUC, Amsterdam University College', currency: 'EUR', years: 3, tuition: 5580, growthMean: .033, growthSd: .02,
         grantType: 'amount', grantValue: 0, stipend: 324.52, living: 1092, months: 12, dormExtra: 0, other: 225, extraProb: .5,
         workMonth: 450, workProb: .7, loanRate: .0233, loanLimit: 6476, loanAccrues: true, loanYears: 35,
         facts: { fixedPrice: 0, regain: 0, warning: 0, extraCovered: .75, dorm: 1, direct: 1 },

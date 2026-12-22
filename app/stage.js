@@ -14,6 +14,7 @@ uniform sampler2D D; uniform vec2 R; uniform float px, y0, dy, scale0, scale1, m
 uniform vec3 C[4];
 out vec3 col; out float side;
 float h(float n){ return fract(sin(n*12.9898)*43758.5453); }
+vec2 lim(vec2 a, vec2 b){ return mix(vec2(0.), 2.*a*b/max(abs(a+b),vec2(1e-6))*sign(a+b), step(vec2(1e-9), a*b)); }
 vec2 node(int k,int i){ return texelFetch(D, ivec2(k,i),0).xy; }
 void main(){
   int i = gl_InstanceID; vec4 inf = texelFetch(D, ivec2(${NODES},i),0);
@@ -22,7 +23,7 @@ void main(){
   int k = int(floor(min(s, len-1e-4))); float f = s - float(k);
   vec2 a = node(max(k-1,0),i), b = node(k,i), c = node(k+1,i), d = node(min(k+2,int(len+.5)),i);
   vec2 q = vec2(scale0,scale1); a*=q; b*=q; c*=q; d*=q;
-  vec2 m0 = k==0 ? (c-b)*.6 : (c-a)*.5, m1 = float(k)+1.5>len ? (c-b) : (d-b)*.5;
+  vec2 m0 = k==0 ? (c-b)*.6 : lim(b-a,c-b), m1 = float(k)+1.5>len ? (c-b) : lim(c-b,d-c);
   float f2=f*f, f3=f2*f;
   vec2 p = (2.*f3-3.*f2+1.)*b + (f3-2.*f2+f)*m0 + (-2.*f3+3.*f2)*c + (f3-f2)*m1;
   vec2 v = (6.*f2-6.*f)*b + (3.*f2-4.*f+1.)*m0 + (-6.*f2+6.*f)*c + (3.*f2-2.*f)*m1;
@@ -31,8 +32,8 @@ void main(){
   float ang=r1*6.2832, rad=sqrt(r2);
   float body = mix(.55,1.,smoothstep(0.,.8,s)) * (1.-.45*smoothstep(1.2,4.,s));
   float jx = cos(ang)*rad*6.*body, jz = sin(ang)*rad*6.*body;
-  float lane = cls==1 ? 74. : cls==2 ? -74. : cls==3 ? 148. : 0.;
-  float ev = (cls==1||cls==3) ? lost : planned-2.;
+  float lane = cls==1 ? 84. : cls==2 ? -84. : cls==3 ? 168. : 0.;
+  float ev = (cls==1||cls==3) ? lost : planned;
   float z = jz + lane*smoothstep(ev-.3, ev+2.6, s) + (r3-.5)*46.*smoothstep(.6,5.,s);
   float cy=cos(yaw), sy=sin(yaw);
   vec2 pos = vec2(px + (x+jx)*cy + z*sy, y0 + s*dy);
@@ -42,7 +43,8 @@ void main(){
   bool on = (mask>>cls & 1)==1;
   pos += n*sd*width*.5*(on?1.:.0);
   side = sd;
-  vec3 base = C[cls];
+  float A = (cls==1||cls==3) ? step(lost+.02, s) : 0., B = cls>=2 ? step(planned+.02, s) : 0.;
+  vec3 base = A>.5 ? (B>.5 ? C[3] : C[1]) : (B>.5 ? C[2] : C[0]);
   // Silk: bright where the strand turns across the light, darker behind and inside the bundle.
   float th = dot(t, normalize(vec2(.55,.83)));
   float spec = pow(max(0.,1.-th*th),6.)*.0 + pow(max(0., 1.-abs(sin((r1+s*.035+slope*.55)*6.2832))),3.);
@@ -121,16 +123,19 @@ export class Stage {
     this.canvas.width = Math.round(this.w * dpr); this.canvas.height = Math.round(this.h * dpr); this.dpr = dpr;
     this.top = 70; this.bottom = 62; this.rows = Math.max(1, ...this.sets.map(s => s.stats.last));
     this.dy = (this.h - this.top - this.bottom) / this.rows;
-    const k = Math.max(1, this.sets.length); this.col = this.w / k;
-    // One money scale for all offers: the widest of them decides.
-    let lo = 0, hi = 0;
-    for (const s of this.sets) { const d = Array.from(s.cost, c => c - s.quoted).sort((a, b) => a - b); lo = Math.min(lo, d[Math.floor(d.length * .004)]); hi = Math.max(hi, d[Math.floor(d.length * .994)]); }
-    const span = hi - lo || 1, room = this.col - (this.w < 700 ? 22 : 56); this.lo = lo; this.hi = hi;
-    this.zero = (this.w < 700 ? 11 : 26) + Math.max(.14 * room, room * -lo / span * 1);
-    const s = Math.min((this.col - this.zero - (this.w < 700 ? 8 : 26)) / (hi || 1), lo < 0 ? (this.zero - 8) / -lo : Infinity);
-    this.scale = [s, s];
+    // One money scale for all offers. Each column is as wide as its own spread needs.
+    const small = this.w < 700, L = i => small ? (i ? 24 : 48) : (i ? 64 : 84), Rr = small ? 14 : 36, k = Math.max(1, this.sets.length);
+    const ext = this.sets.map(s => { const d = Array.from(s.cost, c => c - s.quoted).sort((a, b) => a - b); return [Math.min(0, d[Math.floor(d.length * .004)]), Math.max(0, d[Math.floor(d.length * .994)])]; });
+    this.lo = Math.min(0, ...ext.map(e => e[0])); this.hi = Math.max(1e-9, ...ext.map(e => e[1]));
+    const need = ext.map(e => e[1] - e[0]), min = this.w * [1, .36, .25][k - 1];
+    const least = need.map((_, i) => small ? L(i) + 20 + 7.4 * Math.min(12, this.names?.[i].length ?? 8) : min), crowd = Math.min(1, .82 * this.w / least.reduce((x, y) => x + y, 0));
+    const widths = q => need.map((n, i) => Math.max(least[i] * crowd, n * q + (L(i) + Rr) * crowd));
+    let a = 0, top = this.w / Math.max(...need, 1e-9);
+    for (let i = 0; i < 50; i++) { const m = (a + top) / 2; if (widths(m).reduce((x, y) => x + y, 0) > this.w) top = m; else a = m; }
+    const W = widths(a), over = this.w / (W.reduce((x, y) => x + y, 0) || 1); this.cols = W.map(v => v * over); this.left = this.cols.map((_, i) => this.cols.slice(0, i).reduce((x, y) => x + y, 0));
+    this.zeros = ext.map((e, i) => this.left[i] + L(i) - e[0] * a); this.scale = [a, a];
   }
-  x(k, dev) { return k * this.col + this.zero + dev * this.scale[1]; }
+  x(k, dev) { return this.zeros[k] + dev * this.scale[1]; }
   y(t) { return this.top + t * this.dy; }
   draw() {
     if (!this.w) return;
@@ -146,33 +151,43 @@ export class Stage {
     f('y0', this.top); f('dy', this.dy); f('scale0', this.scale[0]); f('scale1', this.scale[1]); f('mixv', this.mix); f('grow', this.grow); f('yaw', this.yaw); f('width', this.w < 700 ? .9 : 1.15); f('dim', this.pick ? .62 : 0);
     gl.uniform1i(u(pt, 'mask'), this.mask);
     this.sets.forEach((s, k) => {
-      gl.bindTexture(gl.TEXTURE_2D, s.t); f('px', k * this.col + this.zero); f('planned', s.planned);
+      gl.bindTexture(gl.TEXTURE_2D, s.t); f('px', this.zeros[k]); f('planned', s.planned);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEGS + 1) * 2, s.n);
     });
     gl.disable(gl.DEPTH_TEST); gl.useProgram(pk); gl.uniform2f(u(pk, 'R'), this.w, this.h);
-    this.sets.forEach((_, k) => { const x = k * this.col + this.zero;
+    this.sets.forEach((_, k) => { const x = this.zeros[k];
       for (const [kind, ...b] of [[1, x - 2.5, 14, 5, this.top - 36], [0, x - 8, this.top - 26, 16, 25]]) { gl.uniform4f(u(pk, 'box'), ...b); gl.uniform1f(u(pk, 'kind'), kind); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } });
   }
   drawFlat() {
     const c = this.flat; c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, this.w, this.h);
     this.sets.forEach((s, k) => {
-      for (const g of [0, 2, 3, 1]) { if (!(this.mask >> g & 1)) continue; c.strokeStyle = GROUP[g]; c.globalAlpha = this.pick ? .08 : .2; c.lineWidth = .8; c.beginPath();
-        for (let i = 0; i < s.n; i += 2) if (s.cls[i] === g) this.trace(c, k, i, Math.min(this.grow, s.len[i])); c.stroke(); }
-      c.globalAlpha = 1; c.fillStyle = '#14302b'; const x = k * this.col + this.zero; c.fillRect(x - 2, 14, 4, this.top - 36); c.fillRect(x - 8, this.top - 26, 16, 25);
+      c.globalAlpha = this.pick ? .08 : .2; c.lineWidth = .8;
+      for (const g of [0, 2, 3, 1]) { c.strokeStyle = GROUP[g]; c.beginPath();
+        for (let i = 0; i < s.n; i += 2) if (this.mask >> s.cls[i] & 1) for (const [a, b, q] of this.parts(k, i)) if (q === g && a < this.grow) this.trace(c, k, i, Math.min(this.grow, b), a);
+        c.stroke(); }
+      c.globalAlpha = 1; c.fillStyle = '#14302b'; const x = this.zeros[k]; c.fillRect(x - 2, 14, 4, this.top - 36); c.fillRect(x - 8, this.top - 26, 16, 25);
     });
   }
   at(k, i, s) {
     const S = this.sets[k], n = i * NODES, len = S.len[i]; s = Math.min(s, len); const j = Math.floor(Math.min(s, len - 1e-4)), f = s - j, d = S.dev;
-    const a = d[n + Math.max(j - 1, 0)], b = d[n + j], c = d[n + j + 1], e = d[n + Math.min(j + 2, len)], m0 = j === 0 ? (c - b) * .6 : (c - a) * .5, m1 = j + 1.5 > len ? c - b : (e - b) * .5;
+    const a = d[n + Math.max(j - 1, 0)], b = d[n + j], c = d[n + j + 1], e = d[n + Math.min(j + 2, len)], lim = (p, q) => p * q > 0 ? 2 * p * q / (p + q) : 0, m0 = j === 0 ? (c - b) * .6 : lim(b - a, c - b), m1 = j + 1.5 > len ? c - b : lim(c - b, e - c);
     return (2 * f ** 3 - 3 * f * f + 1) * b + (f ** 3 - 2 * f * f + f) * m0 + (-2 * f ** 3 + 3 * f * f) * c + (f ** 3 - f * f) * m1;
   }
-  trace(c, k, i, end) { c.moveTo(this.x(k, 0), this.y(0)); for (let q = 1; q <= end * SUB; q++) c.lineTo(this.x(k, this.at(k, i, q / SUB)), this.y(q / SUB)); }
+  /** The part of thread i between two moments. */
+  trace(c, k, i, end, from = 0) { c.moveTo(this.x(k, this.at(k, i, from)), this.y(from)); for (let q = Math.floor(from * SUB) + 1; q <= end * SUB; q++) c.lineTo(this.x(k, this.at(k, i, q / SUB)), this.y(q / SUB)); }
+  /** A thread changes colour where its future changes: [from, to, group]. */
+  parts(k, i) {
+    const s = this.sets[k], cut = [...new Set([0, s.lost[i] || 0, s.len[i] > s.planned ? s.planned : 0, s.len[i]])].sort((a, b) => a - b), out = [];
+    for (let j = 1; j < cut.length; j++) out.push([cut[j - 1], cut[j], (s.lost[i] && cut[j - 1] >= s.lost[i] ? 1 : 0) + (cut[j - 1] >= s.planned ? 2 : 0)]);
+    return out;
+  }
   drawPick() {
     const c = this.over.getContext('2d'); if (this.over.width !== this.canvas.width || this.over.height !== this.canvas.height) { this.over.width = this.canvas.width; this.over.height = this.canvas.height; }
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, this.w, this.h); if (!this.pick || Math.abs(this.yaw) > .01) return;
     this.sets.forEach((s, k) => {
       const i = this.pick.i, main = k === this.pick.k;
-      for (const [w, col] of [[main ? 6 : 5, '#f1dde1'], [main ? 3 : 2, GROUP[s.cls[i]]]]) { c.lineWidth = w; c.strokeStyle = col; c.lineJoin = 'round'; c.beginPath(); this.trace(c, k, i, s.len[i]); c.stroke(); }
+      c.lineJoin = c.lineCap = 'round'; c.lineWidth = main ? 7 : 6; c.strokeStyle = '#f1dde1'; c.beginPath(); this.trace(c, k, i, s.len[i]); c.stroke();
+      c.lineWidth = main ? 3.5 : 2.5; for (const [a, b, g] of this.parts(k, i)) { c.strokeStyle = GROUP[g]; c.beginPath(); this.trace(c, k, i, b, a); c.stroke(); }
       const dot = (t, fill) => { const x = this.x(k, this.at(k, i, t)), y = this.y(t); c.beginPath(); c.arc(x, y, 5, 0, 7); c.fillStyle = fill; c.fill(); c.lineWidth = 2; c.strokeStyle = '#f1dde1'; c.stroke(); };
       if (s.lost[i]) dot(s.lost[i], GROUP[1]);
       if (s.short[i]) { const x = this.x(k, this.at(k, i, s.short[i])), y = this.y(s.short[i]); c.fillStyle = '#14302b'; c.fillRect(x - 5, y - 5, 10, 10); c.strokeStyle = '#f1dde1'; c.lineWidth = 2; c.strokeRect(x - 6, y - 6, 12, 12); }
@@ -180,7 +195,7 @@ export class Stage {
     });
   }
   nearest(px, py) {
-    const k = Math.max(0, Math.min(this.sets.length - 1, Math.floor(px / this.col))), s = this.sets[k]; if (!s) return null;
+    let k = this.sets.length - 1; while (k > 0 && px < this.left[k]) k--; const s = this.sets[k]; if (!s) return null;
     const t = (py - this.top) / this.dy; if (t < .25 || t > this.rows + .3) return null;
     let best = null, bd = 26;
     for (let i = 0; i < s.n; i++) { if (!(this.mask >> s.cls[i] & 1) || s.len[i] < t - .3) continue; const d = Math.abs(this.x(k, this.at(k, i, Math.max(0, t))) - px); if (d < bd) { bd = d; best = { k, i }; } }

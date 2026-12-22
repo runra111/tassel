@@ -102,7 +102,7 @@ const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).repla
 const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
 /** Pack for a link. Without `mine`, savings, family money and grades are left out. */
 export function pack(state, mine) {
-  const student = { ...state.student }; if (!mine) for (const k of PERSONAL) delete student[k];
+  const student = { ...state.student }; student.src = { ...student.src }; if (!mine) for (const k of PERSONAL) { delete student[k]; delete student.src[k]; }
   return b64(JSON.stringify({ v: 1, mine: !!mine, student, offers: state.offers, criterion: state.criterion, real: state.real }));
 }
 export function unpack(text) {

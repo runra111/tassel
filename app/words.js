@@ -31,8 +31,14 @@ export function headline(offers, stats, cur) {
   const paper = by(s => s.quoted), a = paper[0], rest = paper.slice(1), tail = by(s => s.tail), avg = by(s => s.mean);
   const list = avg.map(i => `${name(i)} ${money(stats[i].mean, cur)}`).join(', '), sub = `Average over 10,000 futures each: ${list}.`;
   const d = (x, y, f) => money(Math.abs(f(stats[x]) - f(stats[y])), cur);
-  if (tail[0] !== a) return [`On paper ${name(a)} is ${d(a, tail[0], s => s.quoted)} cheaper. In its worst tenth of futures it costs ${d(a, tail[0], s => s.tail)} more.`, sub];
-  if (avg[0] !== a) return [`On paper ${name(a)} is ${d(a, avg[0], s => s.quoted)} cheaper. On average it costs ${d(a, avg[0], s => s.mean)} more.`, sub];
+  const same = (x, y, f) => money(f(stats[x]), cur) === money(f(stats[y]), cur);
+  if (rest.every(i => same(a, i, s => s.quoted))) {
+    if (rest.every(i => same(a, i, s => s.tail))) return [`Both the quoted price and the worst tenth of futures come out level.`, sub];
+    return [`The quoted prices are level. In the worst tenth of futures ${name(tail[0])} costs ${d(tail[0], tail[1], s => s.tail)} less.`, sub];
+  }
+  if (tail[0] !== a && !same(tail[0], a, s => s.tail)) return [`On paper ${name(a)} is ${d(a, tail[0], s => s.quoted)} cheaper. In its worst tenth of futures it costs ${d(a, tail[0], s => s.tail)} more.`, sub];
+  if (avg[0] !== a && !same(avg[0], a, s => s.mean)) return [`On paper ${name(a)} is ${d(a, avg[0], s => s.quoted)} cheaper. On average it costs ${d(a, avg[0], s => s.mean)} more.`, sub];
+  if (rest.length > 1) return [`${name(a)} is ${d(a, rest[0], s => s.quoted)} cheaper on paper than ${name(rest[0])}. In the worst tenth of futures it is still ${d(tail[0], tail[1], s => s.tail)} cheaper than ${name(tail[1])}.`, sub];
   return [`${name(a)} is ${d(a, rest[0], s => s.quoted)} cheaper on paper, and ${d(a, rest[0], s => s.tail)} cheaper in the worst tenth of futures.`, sub];
 }
 
