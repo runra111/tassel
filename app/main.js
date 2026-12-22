@@ -186,7 +186,7 @@ function questions() {
   rows.forEach(r => { if (r.value < (c === 'short' ? .002 : .001 * Math.min(...base))) r.value = 0; });
   rows.sort((a, b) => b.value - a.value || b.swing - a.swing);
   if (!rows.length) { say.textContent = 'You have marked every rule as known. If you are not sure about one, set it to “I don’t know” under “Edit the offers” and it will be ranked here.'; return fill(box); }
-  const useful = rows.filter(r => r.value > 0), top = rows[0], worth = v => c === 'short' ? `${(v * 100).toFixed(1)} points less risk` : money(v, cur());
+  const useful = rows.filter(r => r.value > 0), top = rows[0], worth = v => c === 'short' ? `about ${(v * 100).toFixed(1)} points less risk` : `about ${money(+v.toPrecision(2), cur())}`;
   say.textContent = useful.length
     ? `Ask ${nameOf(top.offer)} first. Choosing after that one answer, instead of before it, is worth ${worth(top.value)} on average${c === 'tail' ? ' in the bad case' : ''}, because the answer can change which offer wins.`
     : 'No answer below would move the choice by a noticeable amount, so asking is about knowing your bill. The biggest swing comes first.';

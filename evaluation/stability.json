@@ -1,0 +1,130 @@
+{
+ "futures": 10000,
+ "seeds": 20,
+ "examples": {
+  "us": {
+   "offers": [
+    {
+     "name": "Alabama, merit award",
+     "mean": [
+      161200,
+      382.8
+     ],
+     "tail": [
+      238000,
+      1493
+     ],
+     "short": [
+      0.4138,
+      0.004551
+     ]
+    },
+    {
+     "name": "Illinois, no award",
+     "mean": [
+      163700,
+      196.6
+     ],
+     "tail": [
+      193800,
+      72.59
+     ],
+     "short": [
+      0.8935,
+      0.002808
+     ]
+    }
+   ],
+   "meanGap": [
+    -2577,
+    267.7
+   ],
+   "cheaperOnAverage": {
+    "0": 20
+   },
+   "milderBadCase": {
+    "1": 20
+   },
+   "flipPoint": {
+    "of": "gpa",
+    "value": [
+     3.441,
+     0.007784
+    ],
+    "found": 20
+   },
+   "closestFlip": {
+    "living/0": 20
+   },
+   "firstQuestion": {
+    "0:warning": 20
+   },
+   "valueOfFirstQuestion": [
+    233.9,
+    82.2
+   ]
+  },
+  "nl": {
+   "offers": [
+    {
+     "name": "UvA, University of Amsterdam",
+     "mean": [
+      53290,
+      92.4
+     ],
+     "tail": [
+      66950,
+      82.98
+     ],
+     "short": [
+      0.6498,
+      0.003575
+     ]
+    },
+    {
+     "name": "AUC, Amsterdam University College",
+     "mean": [
+      52410,
+      80.45
+     ],
+     "tail": [
+      63220,
+      45.04
+     ],
+     "short": [
+      0.754,
+      0.003881
+     ]
+    }
+   ],
+   "meanGap": [
+    879.2,
+    31.8
+   ],
+   "cheaperOnAverage": {
+    "1": 20
+   },
+   "milderBadCase": {
+    "1": 20
+   },
+   "flipPoint": {
+    "of": "living, first offer",
+    "value": [
+     1270,
+     0.7785
+    ],
+    "found": 20
+   },
+   "closestFlip": {
+    "living/0": 20
+   },
+   "firstQuestion": {
+    "0:dorm": 20
+   },
+   "valueOfFirstQuestion": [
+    1170,
+    6.699
+   ]
+  }
+ }
+}
