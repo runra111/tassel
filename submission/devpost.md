@@ -6,7 +6,7 @@
 
 **Division:** College/University
 
-**Links:** live page https://runra111.github.io/tassel/, repository https://github.com/runra111/tassel
+**Links:** live page https://runra111.github.io/tassel/, repository https://github.com/runra111/tassel, video https://youtu.be/mr9g3ShMKVU
 
 **Theme:** Tech for Student and Community Life
 
