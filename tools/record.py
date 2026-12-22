@@ -147,7 +147,7 @@ def main():
     cmd = [FF, '-y', '-loglevel', 'error', '-f', 'concat', '-i', str(RAW / 'list.txt')]
     for i in range(len(LINES)): cmd += ['-i', str(RAW / f'{i:02}.wav')]
     mix = ''.join(f'[{i + 1}:a]adelay={int(starts[i] * 1000 + 150)}:all=1[a{i}];' for i in range(len(LINES))) + ''.join(f'[a{i}]' for i in range(len(LINES))) + f'amix=inputs={len(LINES)}:normalize=0,apad,aresample=48000[a]'
-    cmd += ['-filter_complex', '[0:v]fps=30,scale=1920:1080:flags=lanczos,format=yuv420p[v];' + mix, '-map', '[v]', '-map', '[a]', '-t', f'{t1 - t0:.2f}', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-threads', '4', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(ROOT / 'submission' / 'video.mp4')]
+    cmd += ['-filter_complex', '[0:v]fps=30,scale=1920:1080:flags=lanczos:out_range=tv,setsar=1,format=yuv420p[v];' + mix, '-map', '[v]', '-map', '[a]', '-t', f'{t1 - t0:.2f}', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-threads', '4', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(ROOT / 'submission' / 'video.mp4')]
     subprocess.run(cmd, check=True)
     print('frames', len(use), 'length', round(t1 - t0, 1), 's', 'starts', [round(s, 1) for s in starts])
 
