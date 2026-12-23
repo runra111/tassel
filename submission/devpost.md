@@ -6,7 +6,7 @@
 
 **Division:** College/University
 
-**Links:** live page https://runra111.github.io/tassel/, repository https://github.com/runra111/tassel, video https://youtu.be/mr9g3ShMKVU
+**Links:** live page https://runra111.github.io/tassel/, repository https://github.com/runra111/tassel, video https://youtu.be/NKERIcmYYXI
 
 **Theme:** Tech for Student and Community Life
 
@@ -82,6 +82,6 @@ Arnur Kuyanov (GitHub: runra111)
 ## Disclosures
 
 - **AI use:** the code, tests, texts and demo video were made with Claude Code (Anthropic) under the direction of the entrant. The app contains no AI model.
-- **Narration:** the voice in the video is the offline Windows text-to-speech voice "Zira".
+- **Narration:** the voice in the video was generated with ElevenLabs (elevenlabs.io).
 - **Outside material:** Commissioner typeface (SIL OFL), MIDFIELD sample data (CC0), World Bank data (CC BY 4.0), figures from the pages listed in `docs/SOURCES.md`. The universities named have no connection with the project.
 - **Created for this event:** the first commit is from December 2026, inside the event period.

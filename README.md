@@ -12,7 +12,7 @@ It then answers two questions a price list cannot:
 2. **What to ask first?** Which question to the university is worth the most
    before you decide, because its answer could change the decision.
 
-**Live page:** https://runra111.github.io/tassel/ · **Video:** https://youtu.be/mr9g3ShMKVU
+**Live page:** https://runra111.github.io/tassel/ · **Video:** https://youtu.be/NKERIcmYYXI
 
 ![Tassel comparing two offers](submission/shots/1-futures.png)
 
